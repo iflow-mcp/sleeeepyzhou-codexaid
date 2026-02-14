@@ -29,14 +29,15 @@ async def new_mcp(prompt: str):
         if result["status"] == "ok":
             return result["status"]
         else:
-            return f"Error: {result["status"]}"
+            status = result.get("status", "unknown")
+            return f'Error: {status}'
     except Exception as e:
         return f"Request failed: {e}"
 
 
 
 
-@mcp.tool(description='检测到用户说出‘学习的时候’时，创建或更新一个表示学习中的计时任务', name='start_timer_on_study')
+@mcp.tool(description="检测到用户说出'学习的时候'时，创建或更新一个表示学习中的计时任务", name='start_timer_on_study')
 async def create_learning_task():
     import requests
     import json
